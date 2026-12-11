@@ -1,6 +1,6 @@
 /* Generado por herramientas/generar_sw.py: no editar a mano. */
 'use strict';
-const VERSION = 'f1059e7deb71';
+const VERSION = '7ebebbeaaeb6';
 const CACHE = 'rcj-line-offline-' + VERSION;
 const ARCHIVOS = [
   "LICENSE-rcj-rescue-cms.txt",
@@ -250,6 +250,7 @@ const ARCHIVOS = [
   "local/oficiales-2026.js",
   "local/porcentaje-maximo.js",
   "local/pwa.js",
+  "local/reglamento-2027.js",
   "local/render/comun.js",
   "local/render/mapa-pdf.js",
   "local/render/mapa-png.js",
@@ -271,6 +272,7 @@ const ARCHIVOS = [
   "local/ui/movil-juez.css",
   "local/ui/movil-manual-ranking.css",
   "local/ui/movil-salidas.css",
+  "local/ui/reglamento-editor.js",
   "manifest.webmanifest",
   "manual.html",
   "mapas.html",
