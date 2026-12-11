@@ -1,6 +1,6 @@
 /* Generado por herramientas/generar_sw.py: no editar a mano. */
 'use strict';
-const VERSION = '7ebebbeaaeb6';
+const VERSION = 'faf2ee5b8369';
 const CACHE = 'rcj-line-offline-' + VERSION;
 const ARCHIVOS = [
   "LICENSE-rcj-rescue-cms.txt",

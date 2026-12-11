@@ -106,7 +106,8 @@
           var xy = (x + dx) + ',' + (y + dy);
           var vecinas = porXY[xy] || [];
           if (vecinas.some(function (v) { return esRampa(tiles[v]); })) motivos.push('baldosa inclinada en ' + '(' + xy + ')');
-          if (!dx || !dy) {
+          var dentro = x + dx >= 0 && y + dy >= 0 && (!W || x + dx < W) && (!L || y + dy < L);   // afuera ya es 'borde de la pista'
+          if ((!dx || !dy) && dentro) {
             if (z > 0 && !vecinas.some(function (v) { return coords(v)[2] === z || (esRampa(tiles[v]) && Math.abs(coords(v)[2] - z) <= 1); })) {
               motivos.push('borde del piso elevado hacia (' + xy + ')');
             }
