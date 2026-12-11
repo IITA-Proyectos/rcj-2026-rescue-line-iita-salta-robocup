@@ -29,6 +29,29 @@ Todo corre en el navegador: no necesita servidor ni internet para puntuar.
 
 La sección **En vivo** del juez muestra el porcentaje del puntaje máximo posible del mapa.
 
+## Mapas oficiales y reglamento 2027
+
+- **Mapas → "Mapas oficiales 2026"** carga los 8 mapas oficiales de la RoboCup 2026 (`data/mapas_oficiales_2026`) con la misma importación que "Importar JSON":
+  - los que ya estén cargados no se duplican;
+  - cada uno informa sus pasos del recorrido (D1_1 38, D1_2 44, D1_3 37, D1_4 47, D2_1 43, D2_2 47, D2_3 59, D2_4 43);
+  - si el juego de baldosas de un mapa no está en el creador, usa Default(2022).
+- **Editor → botón del martillo ("Revisar reglamento 2027")** lista avisos del reglamento 2027. No impide guardar ni exportar. Revisa:
+  - que haya al menos 8 baldosas (3.1.3);
+  - que ningún checkpoint esté en una baldosa con elementos de puntaje (3.4.2);
+  - que los obstáculos estén a 25 cm o más del borde y de las rampas (3.5.7);
+  - que no haya cruces dentro de la zona de evacuación (3.6.1);
+  - que las rampas no formen pico ni valle (3.7.6);
+  - que el sube y baja no tenga elementos de puntaje (3.8.3);
+  - que haya meta y que las alturas cierren.
+
+  Los avisos de distancia suponen el obstáculo en el centro de la baldosa. De los oficiales solo avisan D1_4 y D2_3, por un obstáculo pegado a una rampa.
+- **Pruebas:**
+  - `node tests/reglamento-2027-prueba.js`: los 8 oficiales y 12 casos armados.
+  - `tests/backend-oficiales-2026.html`: abrirla con `herramientas/servir.py` en el navegador.
+- **Para el simulador:** un mapa exportado del editor se convierte en un mundo de Webots con `pistas_oficiales/mapa_nuevo.py` del repo del simulador (`roboliga-pistas-oficiales`).
+
+> En Edge sin ventana (`tests/*-correr.py`) las páginas quedan en "PENDIENTE", también las que ya existían (por ejemplo `backend-t2t3-mapas.html`). En el navegador normal pasan. Hay que revisar el corredor.
+
 ## Datos
 
 Los mapas y las corridas se guardan en el navegador de **cada dispositivo** (IndexedDB), por dirección:
