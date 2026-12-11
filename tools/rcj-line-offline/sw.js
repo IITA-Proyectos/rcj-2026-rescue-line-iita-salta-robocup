@@ -1,6 +1,6 @@
 /* Generado por herramientas/generar_sw.py: no editar a mano. */
 'use strict';
-const VERSION = '9af874e43bf2';
+const VERSION = 'f1059e7deb71';
 const CACHE = 'rcj-line-offline-' + VERSION;
 const ARCHIVOS = [
   "LICENSE-rcj-rescue-cms.txt",
@@ -59,6 +59,15 @@ const ARCHIVOS = [
   "components/sweetalert2/dist/sweetalert2.all.min.js",
   "configuracion.html",
   "corridas.html",
+  "data/mapas_oficiales_2026/RL2026D1_1.json",
+  "data/mapas_oficiales_2026/RL2026D1_2.json",
+  "data/mapas_oficiales_2026/RL2026D1_3.json",
+  "data/mapas_oficiales_2026/RL2026D1_4.json",
+  "data/mapas_oficiales_2026/RL2026D2_1.json",
+  "data/mapas_oficiales_2026/RL2026D2_2.json",
+  "data/mapas_oficiales_2026/RL2026D2_3.json",
+  "data/mapas_oficiales_2026/RL2026D2_4.json",
+  "data/mapas_oficiales_2026/indice.json",
   "data/tilesets.json",
   "editor.html",
   "estadisticas.html",
@@ -238,6 +247,7 @@ const ARCHIVOS = [
   "local/nucleo/ranking.js",
   "local/nucleo/score-2026.js",
   "local/nucleo/store.js",
+  "local/oficiales-2026.js",
   "local/porcentaje-maximo.js",
   "local/pwa.js",
   "local/render/comun.js",

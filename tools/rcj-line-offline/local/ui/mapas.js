@@ -172,6 +172,25 @@
       });
     };
 
+    // [rcj-line-offline] AGREGADO (11-dic-2026): los 8 mapas oficiales 2026 (local/oficiales-2026.js)
+    $scope.cargarOficiales2026 = function () {
+      if ($scope.local.importando) return;
+      $scope.local.importando = true;
+      $scope.local.resultados = [];
+      $q.when(RCJLocal.cargarMapasOficiales2026(cid, liga)).then(function (filas) {
+        $scope.local.resultados = filas.map(function (f) {
+          var nota = f.yaEstaba ? 'ya estaba cargado' : (f.ok ? f.pasos + ' pasos' + (f.juegoCambiado ? ', con el juego Default(2022)' : '') : '');
+          return { archivo: f.archivo, ok: f.ok, id: f.id, nombre: f.nombre, finished: f.finished, yaEstaba: !!f.yaEstaba, nota: nota, error: f.error };
+        });
+      }, function (e) {
+        $scope.local.resultados = [{ archivo: 'Mapas oficiales 2026', ok: false, error: UI.mensajeError(e) }];
+      }).finally(function () {
+        $scope.local.importando = false;
+        recargar();
+        cargarDetalles();
+      });
+    };
+
     // ------------------------------------------------------------ exportar / duplicar
     $scope.exportarMapa = function (mapa, $event) {
       parar($event);

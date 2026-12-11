@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Backend — botón Mapas oficiales 2026 (local/oficiales-2026.js)</title>
+<script src="backend-comun.js"></script>
+<script src="../local/config.js"></script>
+<script src="../local/nucleo/store.js"></script>
+<script src="../local/nucleo/pathfinder-servidor.js"></script>
+<script src="../local/nucleo/init-run.js"></script>
+<script src="../local/nucleo/score-2026.js"></script>
+<script src="../local/nucleo/copy-properties.js"></script>
+<script src="../local/nucleo/api.js"></script>
+<script src="../local/nucleo/ranking.js"></script>
+<script src="../local/oficiales-2026.js"></script>
+</head>
+<body>
+<h1>Mapas oficiales 2026: carga, pasos del recorrido, sin duplicar y juego de baldosas que falta</h1>
+<pre id="resultado">PENDIENTE</pre>
+<script>
+T.correr(async function () {
+  var ESPERADOS = { RL2026D1_1: 38, RL2026D1_2: 44, RL2026D1_3: 37, RL2026D1_4: 47, RL2026D2_1: 43, RL2026D2_2: 47, RL2026D2_3: 59, RL2026D2_4: 43 };
+  var DEFAULT_2022 = '5c19d2439590f2d68b15b302', PTY1 = '6a2ea9e7388e8f7d01f36435';
+  await T.resetear();
+  await RCJLocal.semillas();
+  var cid = (await T.api('GET', '/api/competitions/')).data[0]._id;
+  var juegos = (await RCJLocal.store.list('tileSets')).map(function (j) { return j._id; });
+  T.check('el creador tiene Default(2022) y PTY1', juegos.indexOf(DEFAULT_2022) >= 0 && juegos.indexOf(PTY1) >= 0, juegos);
+
+  // ------------------------------------------------------------ primera carga: los 8
+  var r1 = await RCJLocal.cargarMapasOficiales2026(cid, 'Line', '../data/mapas_oficiales_2026/');
+  T.igual('se cargan los 8, en orden', r1.map(function (f) { return f.nombre; }), Object.keys(ESPERADOS));
+  T.check('los 8 sin error', r1.every(function (f) { return f.ok && !f.error; }), r1);
+  T.check('ninguno "ya estaba" ni cambió de juego', r1.every(function (f) { return !f.yaEstaba && !f.juegoCambiado; }), r1);
+  T.igual('pasos del recorrido (pathFinder del servidor local)', r1.map(function (f) { return f.pasos; }),
+    Object.keys(ESPERADOS).map(function (k) { return ESPERADOS[k]; }));
+  for (var i = 0; i < r1.length; i++) {
+    var f = r1[i];
+    var original = await (await fetch('../data/mapas_oficiales_2026/' + f.archivo, { cache: 'no-cache' })).json();
+    var guardado = (await T.api('GET', '/api/maps/line/' + f.id)).data;
+    T.igual(f.nombre + ': nombre, medidas, juego, terminado y cantidad de baldosas',
+      [guardado.name, guardado.width, guardado.length, guardado.height, guardado.tileSet && (guardado.tileSet._id || guardado.tileSet), !!guardado.finished, guardado.tiles.length],
+      [original.name, original.width, original.length, original.height, original.tileSet, !!original.finished, Object.keys(original.tiles).length]);
+  }
+  var d13 = r1.filter(function (f) { return f.nombre === 'RL2026D1_3'; })[0];
+  var g13 = (await T.api('GET', '/api/maps/line/' + d13.id)).data;
+  T.igual('D1_3 queda con su juego PTY1', g13.tileSet && (g13.tileSet._id || g13.tileSet), PTY1);
+
+  // ------------------------------------------------------------ segundo clic: no duplica
+  var r2 = await RCJLocal.cargarMapasOficiales2026(cid, 'Line', '../data/mapas_oficiales_2026/');
+  T.check('segundo clic: los 8 "ya estaba", sin error', r2.length === 8 && r2.every(function (f) { return f.ok && f.yaEstaba && !f.id; }), r2);
+  var mapas = await RCJLocal.store.list('lineMaps', function (m) { return m.competition === cid; });
+  T.igual('siguen siendo 8 mapas en la competencia', mapas.length, 8);
+
+  // ------------------------------------------------------------ juego de baldosas que no existe -> Default(2022)
+  await T.resetear();
+  await RCJLocal.semillas();
+  cid = (await T.api('GET', '/api/competitions/')).data[0]._id;
+  var r3 = await RCJLocal.cargarMapasOficiales2026(cid, 'Line', 'backend-fixtures/oficiales-juego-falso/');
+  T.check('juego inexistente: carga igual, avisando el cambio de juego', r3.length === 1 && r3[0].ok && r3[0].juegoCambiado === true, r3);
+  T.igual('juego inexistente: el recorrido sigue dando 37 pasos', r3[0].pasos, 37);
+  var g3 = (await T.api('GET', '/api/maps/line/' + r3[0].id)).data;
+  T.igual('juego inexistente: queda con Default(2022)', g3.tileSet && (g3.tileSet._id || g3.tileSet), DEFAULT_2022);
+
+  // ------------------------------------------------------------ una imagen que no existe -> error claro, no carga
+  // (el mapa del caso anterior se llama igual: se borra todo para que no lo saltee como "ya estaba")
+  await T.resetear();
+  await RCJLocal.semillas();
+  cid = (await T.api('GET', '/api/competitions/')).data[0]._id;
+  var r4 = await RCJLocal.cargarMapasOficiales2026(cid, 'Line', 'backend-fixtures/oficiales-imagen-falta/');
+  T.check('imagen inexistente: no carga y lo dice', r4.length === 1 && !r4[0].ok && !r4[0].yaEstaba && /tile-no-existe\.png/.test(r4[0].error || ''), r4);
+  T.igual('imagen inexistente: no quedó ningún mapa a medias', (await RCJLocal.store.list('lineMaps', function (m) { return m.competition === cid; })).length, 0);
+});
+</script>
+</body>
+</html>

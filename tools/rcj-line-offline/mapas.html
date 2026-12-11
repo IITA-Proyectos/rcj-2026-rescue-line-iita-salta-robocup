@@ -46,6 +46,7 @@
 <!-- [admin] pathFinder cliente verbatim: RCJLocal.exportMap recalcula index/next como updateTileIndex del editor, así el JSON exportado es idéntico al del editor -->
 <script src="javascripts/pathFinder.js"></script>
 <script src="javascripts/admin/maps.js"></script>
+<script src="local/oficiales-2026.js"></script> <!-- [rcj-line-offline] AGREGADO 11-dic-2026: botón Mapas oficiales 2026 -->
 <script src="local/ui/mapas.js"></script> <!-- [admin] importar/exportar/duplicar/terminado/corrida/planilla/estadísticas -->
 <script src="local/http-backend.js"></script>
 <script>RCJLocal.instalarBackend('MapAdmin');</script>
@@ -134,6 +135,8 @@
             <button class="btn-print-targets" ng-click="openPrintModal()" ng-disabled="getSelectedCount() == 0" title="{{ 'admin.mazeMapAdmin.printSelected' | translate }}"><i class="fas fa-print"></i><span class="badge-count" ng-if="getSelectedCount() > 0">{{getSelectedCount()}}</span></button>
             <!-- [rcj-line-offline] AGREGADO: importar uno o varios JSON exportados por el editor oficial -->
             <label class="btn-create-map mb-0" style="cursor: pointer;" title="Importar uno o varios archivos JSON exportados por el editor oficial"><i class="fas fa-file-import"></i><span>Importar JSON</span><input id="importarMapas" class="input-archivo-oculto" type="file" accept=".json,application/json" multiple rcj-archivo="importarArchivos($archivos)"></label>
+            <!-- [rcj-line-offline] AGREGADO (11-dic-2026): carga los 8 mapas oficiales de la RoboCup 2026 (local/oficiales-2026.js); los que ya estén no se duplican -->
+            <button type="button" class="btn-create-map" id="cargarOficiales2026" ng-click="cargarOficiales2026()" ng-disabled="local.importando" title="Cargar los 8 mapas oficiales de la RoboCup 2026 (los que ya estén cargados no se duplican)"><i class="fas fa-trophy"></i><span>Mapas oficiales 2026</span></button>
             <!-- [rcj-line-offline] regla 3b: ng-href="/admin/{{competitionId}}/{{league.league}}/mapEditor" -> go(...) que pasa por RCJLocal.ruta -->
             <a class="btn-create-map" href="" ng-click="go('/admin/' + competitionId + '/' + league.league + '/mapEditor')"><i class="fas fa-plus-circle"></i><span>{{"admin.lineMapAdmin.create" | translate}}</span></a>
           </div>
@@ -154,7 +157,7 @@
           <div class="fila-resultado" ng-repeat="r in local.resultados" data-ok="{{r.ok}}">
             <i class="fas" ng-class="r.ok ? 'fa-check-circle text-success' : 'fa-times-circle text-danger'"></i>
             <strong>{{r.archivo}}</strong>
-            <span ng-if="r.ok">→ «{{r.nombre}}» <span class="estado-pastilla" ng-class="r.finished ? 'terminado' : 'borrador'">{{r.finished ? 'terminado' : 'sin terminar'}}</span></span>
+            <span ng-if="r.ok">→ «{{r.nombre}}» <span class="estado-pastilla" ng-if="!r.yaEstaba" ng-class="r.finished ? 'terminado' : 'borrador'">{{r.finished ? 'terminado' : 'sin terminar'}}</span> <span class="text-muted" ng-if="r.nota">({{r.nota}})</span></span>
             <span class="text-danger" ng-if="!r.ok">{{r.error}}</span>
           </div>
         </div>

@@ -1,0 +1,13 @@
+{
+  "descripcion": "Mapas oficiales de la RoboCup 2026 (Rescue Line), exportados del editor oficial. Los carga el botón Mapas oficiales 2026 de la página de mapas; pasos = baldosas del recorrido según el pathFinder oficial.",
+  "mapas": [
+    {"archivo": "RL2026D1_1.json", "nombre": "RL2026D1_1", "pasos": 38},
+    {"archivo": "RL2026D1_2.json", "nombre": "RL2026D1_2", "pasos": 44},
+    {"archivo": "RL2026D1_3.json", "nombre": "RL2026D1_3", "pasos": 37},
+    {"archivo": "RL2026D1_4.json", "nombre": "RL2026D1_4", "pasos": 47},
+    {"archivo": "RL2026D2_1.json", "nombre": "RL2026D2_1", "pasos": 43},
+    {"archivo": "RL2026D2_2.json", "nombre": "RL2026D2_2", "pasos": 47},
+    {"archivo": "RL2026D2_3.json", "nombre": "RL2026D2_3", "pasos": 59},
+    {"archivo": "RL2026D2_4.json", "nombre": "RL2026D2_4", "pasos": 43}
+  ]
+}
